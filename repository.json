@@ -1,0 +1,12 @@
+{
+  "repository": "winget-workspace",
+  "title": "WinGet Workspace",
+  "description": "Экспорт и применение переносимого профиля программ Windows через WinGet.",
+  "topics": [
+    "windows",
+    "powershell",
+    "winget",
+    "developer-tools",
+    "automation"
+  ]
+}

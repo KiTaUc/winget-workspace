@@ -1,0 +1,4 @@
+param([switch]$Export,[switch]$Import,[string]$Path="$PWD\winget-workspace.json",[switch]$Apply)
+if(-not(Get-Command winget -ErrorAction SilentlyContinue)){throw 'WinGet не найден. Установите App Installer из Microsoft Store.'}
+if($Export){ winget export -o $Path --include-versions; if($LASTEXITCODE -ne 0){throw 'WinGet не смог экспортировать профиль.'}; Write-Host "Профиль экспортирован: $Path"; exit }
+if(-not $Import){throw 'Используйте -Export или -Import.'}; if(-not(Test-Path $Path)){throw "Не найден профиль: $Path"}; $preview=Get-Content $Path -Raw|ConvertFrom-Json; Write-Host "Предпросмотр импорта: $($preview.Sources.Count) источников, файл $Path"; if(-not $Apply){Write-Host 'Добавьте -Apply для запуска winget import.';exit}; winget import -i $Path --accept-package-agreements --accept-source-agreements; if($LASTEXITCODE -ne 0){throw 'WinGet завершился с ошибкой.'}; Write-Host 'Профиль применён.'

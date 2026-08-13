@@ -1,0 +1,1 @@
+$root=Split-Path $PSScriptRoot -Parent; if(-not(Get-Command winget -ErrorAction SilentlyContinue)){throw 'WinGet отсутствует на windows-latest'}; & (Join-Path $root 'src/winget-workspace.ps1') -Export -Path (Join-Path $env:TEMP 'winget-workspace-preview.json')
